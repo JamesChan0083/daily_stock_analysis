@@ -498,6 +498,7 @@ jobs:
           elif [ -z "${STOCK_LIST:-}" ]; then
             export STOCK_LIST="600519"
           fi
+          if [ -f watchlist.txt ]; then export STOCK_LIST="$(tr -d '\r' < watchlist.txt | tr '\n' ',' | sed 's/,,*/,/g; s/^,//; s/,$//')"; fi
 
           # 处理 LITELLM YAML 配置文件
           if [ -n "$LITELLM_CONFIG_YAML" ] && [ -n "$LITELLM_CONFIG" ]; then
